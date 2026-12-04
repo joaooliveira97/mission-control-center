@@ -1,23 +1,38 @@
 @let source = stream().source;
-@switch (source.platform) {
-  @case ('youtube') {
-    <app-youtube-embed [id]="source.id" [muted]="stream().muted" />
+@if (allowed()) {
+  @switch (source.platform) {
+    @case ('youtube') {
+      <app-youtube-embed [id]="source.id" [muted]="stream().muted" />
+    }
+    @case ('twitch') {
+      <app-twitch-embed [id]="source.id" [muted]="stream().muted" />
+    }
+    @case ('kick') {
+      <app-kick-embed [id]="source.id" [muted]="stream().muted" />
+    }
+    @case ('facebook') {
+      <app-facebook-embed [id]="source.id" [muted]="stream().muted" />
+    }
+    @case ('x') {
+      <app-x-embed [id]="source.id" />
+    }
+    @case ('xBroadcast') {
+      <app-x-broadcast-embed [id]="source.id" />
+    }
   }
-  @case ('twitch') {
-    <app-twitch-embed [id]="source.id" [muted]="stream().muted" />
-  }
-  @case ('kick') {
-    <app-kick-embed [id]="source.id" [muted]="stream().muted" />
-  }
-  @case ('facebook') {
-    <app-facebook-embed [id]="source.id" [muted]="stream().muted" />
-  }
-  @case ('x') {
-    <app-x-embed [id]="source.id" />
-  }
-  @case ('xBroadcast') {
-    <app-x-broadcast-embed [id]="source.id" />
-  }
+} @else {
+  <!-- Nothing is loaded from the platform until the visitor allows it (see ConsentStore). -->
+  <div class="consent">
+    <p>
+      {{ t.consentText(provider().label) }}
+      <a [href]="provider().privacyUrl" target="_blank" rel="noopener">{{ t.consentPolicy }}</a
+      >{{ t.consentPolicyEnd ? ' ' + t.consentPolicyEnd : '.' }}
+    </p>
+    <button type="button" class="primary" (click)="allow()">
+      {{ t.consentLoad(platform().label) }}
+    </button>
+    <small>{{ t.consentNote }}</small>
+  </div>
 }
 
 <span class="badge" [attr.data-platform]="source.platform">{{ platform().label }}</span>

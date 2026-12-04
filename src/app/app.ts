@@ -9,6 +9,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { ConsentStore, PROVIDERS } from './consent';
 import { t } from './i18n';
 import { Icon } from './icon';
 import { planLayout } from './layout';
@@ -31,6 +32,12 @@ const NEW_ISSUE_URL = 'https://github.com/joaooliveira97/mission-control-center/
 })
 export class App {
   protected readonly store = inject(StreamsStore);
+  protected readonly consent = inject(ConsentStore);
+
+  /** Names of the platforms the visitor allowed, for the privacy dialog. */
+  protected readonly allowedLabels = computed(() =>
+    [...this.consent.allowed()].map((provider) => PROVIDERS[provider].label).join(', '),
+  );
 
   protected readonly t = t;
 

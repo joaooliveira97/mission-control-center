@@ -45,6 +45,23 @@ const pt = {
   openIn: (platform: string) => `Abrir no ${platform}`,
   remove: 'Remover',
   postFailed: 'Não foi possível mostrar este post.',
+  consentText: (provider: string) =>
+    `Este vídeo é carregado a partir do ${provider}, que pode guardar cookies e recolher dados sobre ti (por exemplo, o endereço IP) segundo a`,
+  consentPolicy: 'política de privacidade',
+  consentPolicyEnd: 'dele.',
+  consentLoad: (platform: string) => `Carregar vídeos do ${platform}`,
+  consentNote: 'A escolha fica guardada neste browser. Podes retirá-la em Privacidade.',
+  privacy: 'Privacidade',
+  privacyStorage:
+    'O Mission Control não tem contas, publicidade nem estatísticas de visitas, e não envia dados para nenhum servidor próprio. A lista de vídeos, a disposição e as plataformas que autorizaste ficam guardadas só neste browser.',
+  privacyPlatforms:
+    'Os vídeos são carregados a partir das plataformas (YouTube, Twitch, Kick, Facebook e X), que podem guardar cookies e recolher dados segundo as suas próprias políticas de privacidade. Por isso, cada plataforma só é carregada depois de a autorizares. O YouTube usa o modo de privacidade melhorada (youtube-nocookie.com).',
+  privacyHosting:
+    'O site está alojado no GitHub Pages, que regista o endereço IP dos visitantes por motivos de segurança. O botão de reportar um erro abre o GitHub com o browser e o link do ecrã já preenchidos.',
+  privacyAllowed: 'Plataformas autorizadas:',
+  privacyNone: 'nenhuma',
+  privacyRevoke: 'Retirar autorizações',
+  close: 'Fechar',
 };
 
 type Messages = typeof pt;
@@ -88,6 +105,23 @@ const en: Messages = {
   openIn: (platform: string) => `Open on ${platform}`,
   remove: 'Remove',
   postFailed: "This post couldn't be shown.",
+  consentText: (provider: string) =>
+    `This video is loaded from ${provider}, which may set cookies and collect data about you (such as your IP address) under its`,
+  consentPolicy: 'privacy policy',
+  consentPolicyEnd: '',
+  consentLoad: (platform: string) => `Load ${platform} videos`,
+  consentNote: 'Your choice is saved in this browser. You can withdraw it under Privacy.',
+  privacy: 'Privacy',
+  privacyStorage:
+    'Mission Control has no accounts, ads or visitor analytics, and sends no data to a server of its own. Your list of videos, the layout and the platforms you allowed are saved only in this browser.',
+  privacyPlatforms:
+    'The videos are loaded from the platforms (YouTube, Twitch, Kick, Facebook and X), which may set cookies and collect data under their own privacy policies. So each platform is only loaded after you allow it. YouTube uses privacy-enhanced mode (youtube-nocookie.com).',
+  privacyHosting:
+    "The site is hosted on GitHub Pages, which logs visitors' IP addresses for security. The report a bug button opens GitHub with your browser and the screen's link already filled in.",
+  privacyAllowed: 'Allowed platforms:',
+  privacyNone: 'none',
+  privacyRevoke: 'Withdraw permissions',
+  close: 'Close',
 };
 
 export const lang = detectLang(typeof navigator === 'undefined' ? [] : (navigator.languages ?? []));

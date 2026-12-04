@@ -68,6 +68,9 @@
     <button type="button" class="icon" [title]="t.fullscreen" (click)="toggleFullscreen()">
       <app-icon name="fullscreen" />
     </button>
+    <button type="button" class="icon" [title]="t.privacy" (click)="privacy.showModal()">
+      <app-icon name="privacy" />
+    </button>
     <a
       class="button icon"
       [title]="t.reportBug"
@@ -122,3 +125,20 @@
 @if (toast()) {
   <div class="toast" role="status">{{ toast() }}</div>
 }
+
+<dialog #privacy class="privacy" aria-labelledby="privacy-title">
+  <h2 id="privacy-title">{{ t.privacy }}</h2>
+  <p>{{ t.privacyStorage }}</p>
+  <p>{{ t.privacyPlatforms }}</p>
+  <p>{{ t.privacyHosting }}</p>
+  <p>
+    <strong>{{ t.privacyAllowed }}</strong>
+    {{ allowedLabels() || t.privacyNone }}
+  </p>
+  <form method="dialog" class="actions">
+    <button type="button" [disabled]="!allowedLabels()" (click)="consent.revokeAll()">
+      {{ t.privacyRevoke }}
+    </button>
+    <button type="submit" class="primary">{{ t.close }}</button>
+  </form>
+</dialog>
